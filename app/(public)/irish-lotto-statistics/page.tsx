@@ -4,7 +4,6 @@ import { pageMetadata } from "@/lib/seo";
 import { IRISH_LOTTO_STATS as S } from "@/constants/statsNav";
 import DrawTypicality from "@/components/public/stats/drawTypicality";
 import ChartSkeleton from "@/components/public/stats/chartSkeleton";
-import LottoDescription from "@/components/public/descriptions/lottoDescription";
 import AdBanner from "@/components/public/googlead/fixedAd";
 
 export const metadata = pageMetadata({
@@ -17,9 +16,20 @@ export default function IrishLottoStatisticsHub() {
   return (
     <>
       <h1 className="text-2xl font-bold text-white">{S.gameName} Statistics</h1>
-      <p className="text-sm py-4 mt-1 text-gray-200">
-        Welcome to your ultimate Irish Lotto statistics hub, where data turns lottery results into actionable insights. Whether you are analysing historical patterns or looking for a data-driven approach to your next ticket, our comprehensive tracking tools break down every draw with scientific precision. Explore number frequency to see how often each main and bonus number appears against mathematical probability and track hot and cold numbers to spot recent streaks or overdue digits. Dive deeper with our frequent pairs tool to find the most common number combinations for any selection and evaluate draw typicality to see how closely the latest winning numbers align with over 200,000 simulated draws. Start exploring the numbers behind the luck and smarter your strategy today.
-      </p>
+      <div className="py-4 mt-1 space-y-3 text-sm text-gray-200">
+          <p>
+            These pages look at every Irish Lotto draw we have on record, going back to 2006, and show what the numbers
+            have actually done. You can see how often each number has been drawn compared with what chance would produce,
+            which numbers have come up most and least over recent draws, which numbers tend to be drawn together, and how
+            typical the latest draw was compared with 200,000 simulated fair draws.
+          </p>
+          <p>
+            Every Lotto draw is random. Each combination is equally likely, and no number is ever &quot;due&quot;. The
+            differences you will see between numbers are what chance produces, so these statistics are for interest and
+            not a system for picking numbers. The main number pool changed from 45 to 47 balls in September 2015 and back
+            to 45 in September 2026, so each page says which draws it covers.
+          </p>
+      </div>
 
       <ul className="mt-3 grid gap-3 md:grid-cols-2">
         {S.pages.map((p) => (
@@ -39,9 +49,6 @@ export default function IrishLottoStatisticsHub() {
       <Suspense fallback={<ChartSkeleton height="h-72" />}>
         <DrawTypicality lottoCatId={1} label="Irish Lotto" />
       </Suspense>
-      {/* <!-- AdId001_lottoresults --> */}
-      <AdBanner adSlot="6414138135" adFormat="auto" dataFullWidthResponsive={ true} />
-      <LottoDescription />
     </>
   );
 }

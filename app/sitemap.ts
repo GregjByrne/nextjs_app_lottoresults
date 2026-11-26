@@ -6,6 +6,7 @@ import {
   type StatsSection,
 } from "@/constants/statsNav";
 import { PREVIOUS_GAMES, type GameKey } from "@/constants/previousResults";
+import { CHECKER_HREF } from "@/constants/checker";
 import { getLatestDrawDates } from "@/lib/results/latestDrawDates";
 import { getSitemapArticles } from "@/lib/news/news";
 import { connection } from "next/server";
@@ -23,7 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [draws, articles] = await Promise.all([getLatestDrawDates(), getSitemapArticles()]);
   const at = (iso: string | null | undefined) => (iso ? new Date(iso) : undefined);
 
-  // results, statistics and previous-results pages for each game
+  // results, statistics, previous-results and check-my-numbers pages for each game
   const gamePages: MetadataRoute.Sitemap = GAMES.flatMap(({ key, results, stats }) => {
     const lastModified = at(draws[key]);
     return [
@@ -31,6 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       { url: `${BASE}${stats.base}`, lastModified },
       ...stats.pages.map((p) => ({ url: `${BASE}${stats.base}/${p.slug}`, lastModified })),
       { url: `${BASE}${PREVIOUS_GAMES[key].href}`, lastModified },
+      { url: `${BASE}${CHECKER_HREF[key]}`, lastModified },
     ];
   });
 
@@ -47,5 +49,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ];
 
-  return [...gamePages, ...news];
+  const info: MetadataRoute.Sitemap = ["/about", "/contact", "/disclaimer", "/cookie-policy", "/privacy-policy"].map((p) => ({
+    url: `${BASE}${p}`,
+    lastModified: new Date("2026-11-24"),
+  }));
+
+  return [...gamePages, ...news, ...info];
 }

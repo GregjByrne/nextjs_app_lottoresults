@@ -13,6 +13,7 @@ async function Edit({ params }: { params: Promise<{ id: string }> }) {
     <NewsForm initial={{
       id: a.id, title: a.title, excerpt: a.excerpt, content: a.content, game: a.game ?? "",
       coverImage: a.coverImage ?? "", coverUrl: a.coverImage ? imageUrl(a.coverImage) : "", coverAlt: a.coverAlt ?? "",
+      status: a.status,
     }} />
   );
 }

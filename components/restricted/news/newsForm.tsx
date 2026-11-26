@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useRef, useState } from "react";
+import Image from "next/image";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { saveArticle, type FormState } from "@/app/(restrictedAccount)/admin/news/actions";
@@ -8,6 +9,7 @@ import { saveArticle, type FormState } from "@/app/(restrictedAccount)/admin/new
 export type NewsInitial = {
   id?: number; title: string; excerpt: string; content: string;
   game: string; coverImage: string; coverUrl: string; coverAlt: string;
+  status?: "draft" | "published";
 };
 
 async function upload(file: File) {
@@ -74,7 +76,7 @@ export default function NewsForm({ initial }: { initial: NewsInitial }) {
 
       <div className="space-y-2">
         <div className="text-sm font-medium">Cover image</div>
-        {cover.url && <img src={cover.url} alt="" className="aspect-video max-w-sm rounded object-cover" />}
+        {cover.url && <Image src={cover.url} alt="" width={640} height={360} className="aspect-video max-w-sm rounded object-cover" />}
         <input type="file" accept="image/*" onChange={(e) => onCover(e.target.files?.[0])} />
         <input name="coverAlt" defaultValue={initial.coverAlt} placeholder="Alt text describing the image" maxLength={200} className={field} />
       </div>
@@ -105,13 +107,26 @@ export default function NewsForm({ initial }: { initial: NewsInitial }) {
 
       {(msg || state.error) && <p className="text-sm text-red-600">{msg || state.error}</p>}
 
-      <div className="flex gap-2">
-        <button name="intent" value="draft" disabled={pending || busy} className="rounded-md border border-gray-400 px-4 py-2 disabled:opacity-50">
-          Save draft
-        </button>
-        <button name="intent" value="publish" disabled={pending || busy} className="rounded-md bg-indigo-700 px-4 py-2 text-white disabled:opacity-50">
-          {busy ? "Uploading…" : "Publish"}
-        </button>
+     <div className="flex flex-wrap gap-2">
+        {initial.status === "published" ? (
+          <>
+            <button name="intent" value="save" disabled={pending || busy} className="rounded-md bg-indigo-700 px-4 py-2 text-white disabled:opacity-50">
+              {busy ? "Uploading…" : "Save changes"}
+            </button>
+            <button name="intent" value="draft" disabled={pending || busy} className="rounded-md border border-gray-400 px-4 py-2 disabled:opacity-50">
+              Unpublish (save as draft)
+            </button>
+          </>
+        ) : (
+          <>
+            <button name="intent" value="draft" disabled={pending || busy} className="rounded-md border border-gray-400 px-4 py-2 disabled:opacity-50">
+              Save draft
+            </button>
+            <button name="intent" value="publish" disabled={pending || busy} className="rounded-md bg-indigo-700 px-4 py-2 text-white disabled:opacity-50">
+              {busy ? "Uploading…" : "Publish"}
+            </button>
+          </>
+        )}
       </div>
     </form>
   );

@@ -21,5 +21,6 @@ export const MAIN_NAV: NavItem[] = [
     })),
   },
   { label: "Previous Results", href: "/previous-results" },
+  { label: "Results Checker", href: "/check-my-numbers" },
   { label: "Lottery News", href: "/lottery-news" },
 ];

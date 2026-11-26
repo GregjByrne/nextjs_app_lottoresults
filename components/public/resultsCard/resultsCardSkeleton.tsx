@@ -1,7 +1,7 @@
 function ResultsCardSkeletonItem() {
 
   return(
-    <div className="shadow my-2 lg:flex lg:justify-between bg-white rounded-t-md w-full border border-gray-400 rounded-md animate-pulse">
+    <div className="h-54.25 shadow my-2 lg:flex lg:justify-between bg-white rounded-t-md w-full border border-gray-400 rounded-md animate-pulse">
       <div className="w-full grid grid-flow-col grid-rows-1 gap-4">
         <div className="lg:w-full flex flex-col justify-evenly">
           <div className="px-4 md:px-9">

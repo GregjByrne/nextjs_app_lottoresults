@@ -4,6 +4,7 @@ import DrawTypicality from "@/components/public/stats/drawTypicality";
 import { DAILY_MILLION_STATS as S } from "@/constants/statsNav";
 import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
+import { statsPageCopy } from "@/constants/statsCopy";
 
 export const metadata = pageMetadata({
   title: "Daily Million Draw Typicality",
@@ -12,10 +13,13 @@ export const metadata = pageMetadata({
 });
 
 export default function Page() {
+  const c = statsPageCopy("dailymillion", "draw-typicality");
   return (
     <>
       <h1 className="text-2xl font-bold text-white">How typical was the latest Daily Million draw?</h1>
-      <p className="text-sm py-4 mt-1 text-gray-200">Evaluate the statistical typicality of the latest 2pm and 9pm Daily Million results. This analysis breakdown scores each recent draw across five core lottery metrics: the sum total of numbers, the numerical spread, consecutive number pairs, odd/even ratios, and low/high splits. Discover instantly whether the latest winning numbers formed a highly standard, textbook combination or defied the odds as a rare, atypical anomaly compared to random probability distribution.</p>
+      <p className="text-sm py-4 mt-1 text-gray-200">{c.intro}</p>
+        {/* <!-- AdId001_lottoresults --> */}
+      <AdBanner adSlot="6414138135" adFormat="auto" dataFullWidthResponsive={ true} />
       <Suspense fallback={<ChartSkeleton height="h-72" />}>
         <DrawTypicality lottoCatId={11} label="Daily Million 9pm" />
       </Suspense>
@@ -24,8 +28,10 @@ export default function Page() {
       <Suspense fallback={<ChartSkeleton height="h-72" />}>
         <DrawTypicality lottoCatId={15} label="Daily Million 2pm" />
       </Suspense>
-        {/* <!-- AdId001_lottoresults --> */}
-      <AdBanner adSlot="6414138135" adFormat="auto" dataFullWidthResponsive={ true} />
+      <h2 className="font-bold text-white">How this is calculated</h2> 
+        {c.how.map(t => <p className="text-sm py-4 mt-1 text-gray-200" key={t}>{t}</p>)}
+      <h2 className="font-bold text-white">How to read it</h2>      
+        {c.read.map(t => <p className="text-sm py-4 mt-1 text-gray-200" key={t}>{t}</p>)}
     </>
   );
 }

@@ -56,7 +56,7 @@ async function Block({ game, heading, limit }: Required<Props>) {
 
 export default function LatestNews({ game, heading = "Latest news", limit = 3 }: Props) {
   return (
-    <Suspense fallback={<div className="mt-8 h-64 animate-pulse rounded-lg bg-white/20" />}>
+    <Suspense fallback={<div className="mt-8 h-52 animate-pulse rounded-lg bg-white/20" />}>
       <Block game={game} heading={heading} limit={limit} />
     </Suspense>
   );

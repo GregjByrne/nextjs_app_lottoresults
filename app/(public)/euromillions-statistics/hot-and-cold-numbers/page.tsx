@@ -4,6 +4,7 @@ import HotColdWindows from "@/components/public/stats/hotColdWindows";
 import { EUROMILLIONS_STATS as S } from "@/constants/statsNav";
 import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
+import { statsPageCopy } from "@/constants/statsCopy";
 
 // same imports, plus HotColdWindows from "@/components/public/stats/hotColdWindows"
 export const metadata = pageMetadata({
@@ -13,20 +14,21 @@ export const metadata = pageMetadata({
 });
 
 export default function Page() {
+  const c = statsPageCopy("euromillions", "hot-and-cold-numbers");
   return (
     <>
       <h1 className="text-2xl font-bold text-white">EuroMillions Hot and Cold Numbers</h1>
-      <p className="text-sm py-4 mt-1 text-gray-200">
-        Discover the most and least drawn EuroMillions numbers over recent draws, and see how they compare to pure chance. Our hot and cold numbers analysis provides insights into number frequency, helping you make informed choices for your next EuroMillions ticket.
-      </p>
+       <p className="text-sm py-4 mt-1 text-gray-200">{c.intro}</p>
       {/* <!-- AdId001_lottoresults --> */}
       <AdBanner adSlot="6414138135" adFormat="auto" dataFullWidthResponsive={ true} />
       <Suspense fallback={<ChartSkeleton height="h-64" />}>
         <HotColdWindows lottoCatId={4} />
         <HotColdWindows lottoCatId={4} part="extra" noun="star" top={3} heading="Lucky Stars: most and least drawn" />
       </Suspense>
-      {/* <!-- AdId001_lottoresults --> */}
-      <AdBanner adSlot="6414138135" adFormat="auto" dataFullWidthResponsive={ true} />
+      <h2 className="font-bold text-white">How this is calculated</h2> 
+        {c.how.map(t => <p className="text-sm py-4 mt-1 text-gray-200" key={t}>{t}</p>)}
+      <h2 className="font-bold text-white">How to read it</h2>      
+        {c.read.map(t => <p className="text-sm py-4 mt-1 text-gray-200" key={t}>{t}</p>)}
     </>
   );
 }

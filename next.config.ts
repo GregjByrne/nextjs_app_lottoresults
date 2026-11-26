@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "images.irish-lotto-results.ie" }],
   },
+
+  async redirects() {
+    return [{ source: "/privacy-policy.html", destination: "/privacy-policy", permanent: true }];
+  },
+  
 };
 
 export default nextConfig;

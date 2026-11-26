@@ -5,7 +5,6 @@ import { EUROMILLIONS_STATS as S } from "@/constants/statsNav";
 import DrawTypicality from "@/components/public/stats/drawTypicality";
 import ChartSkeleton from "@/components/public/stats/chartSkeleton";
 import AdBanner from "@/components/public/googlead/fixedAd";
-import EuroMillionsDescription from "@/components/public/descriptions/euroMillionsDescription";
 
 export const metadata = pageMetadata({
   title: "EuroMillions Statistics",
@@ -18,9 +17,22 @@ export default function EuroMillionsStatisticsHub() {
   return (
     <>
       <h1 className="text-2xl font-bold text-white">{S.gameName} Statistics</h1>
-      <p className="text-sm py-4 mt-1 text-gray-200">
-        Welcome to your ultimate EuroMillions statistics hub, where deep data analytics transform millions of draw results into powerful, actionable insights. Designed for players who prefer strategy over random guessing, our advanced tracking tools break down every European jackpot with mathematical precision. Explore EuroMillions number frequency to discover how often main numbers and Lucky Stars appear compared to theoretical probability and monitor hot and cold numbers to pinpoint current trends or overdue selections. Unlock advanced combinations using our frequent pairs tool to find the most common pairings for any number you choose and assess draw typicality to see how the latest winning combination measures up against 200,000 simulated draws. Back your numbers with real data and elevate your EuroMillions strategy today.
-      </p>
+      <div className="py-4 mt-1 space-y-3 text-sm text-gray-200">
+        <p>
+          These pages look at every EuroMillions draw we have on record, going back to 2008, and show what the numbers
+          have actually done. You can see how often each main number and each Lucky Star has been drawn compared with
+          what chance would produce, which numbers have come up most and least over recent draws, which numbers tend to
+          be drawn together, and how typical the latest draw was compared with 200,000 simulated fair draws.
+        </p>
+        <p>
+          Every EuroMillions draw is random. Each combination of five main numbers and two Lucky Stars is equally
+          likely, and no number or star is ever &quot;due&quot;. The differences you will see are what chance produces,
+          so these statistics are for interest and not a system for picking numbers. The main numbers have always been
+          drawn from 1 to 50, so every draw counts towards the main number figures. The Lucky Star pool has changed,
+          from 9 stars to 11 in May 2011 and from 11 to 12 in September 2016. To keep the comparison fair, the Lucky
+          Star figures only use draws since the current 12-star rules began in September 2016.
+        </p>
+      </div>
       <ul className="mt-3 grid gap-3 md:grid-cols-2">
         {S.pages.map((p) => (
           <li key={p.slug}>
@@ -39,9 +51,6 @@ export default function EuroMillionsStatisticsHub() {
       <Suspense fallback={<ChartSkeleton height="h-72" />}>
         <DrawTypicality lottoCatId={4} label="EuroMillions" />
       </Suspense>
-       {/* <!-- AdId001_lottoresults --> */}
-      <AdBanner adSlot="6414138135" adFormat="auto" dataFullWidthResponsive={ true} /> 
-       <EuroMillionsDescription />
     </>
   );
 }

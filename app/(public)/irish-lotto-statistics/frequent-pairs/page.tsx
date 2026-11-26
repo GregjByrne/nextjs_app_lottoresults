@@ -4,6 +4,7 @@ import Partners from "@/components/public/stats/partners";
 import { IRISH_LOTTO_STATS as S } from "@/constants/statsNav";
 import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
+import { statsPageCopy } from "@/constants/statsCopy";
 
 // Partners from "@/components/public/stats/partners"
 export const metadata = pageMetadata({
@@ -13,19 +14,21 @@ export const metadata = pageMetadata({
 });
 
 export default function Page() {
+  const c = statsPageCopy("lotto", "frequent-pairs");
   return (
     <>
       <h1 className="text-2xl font-bold text-white">Irish Lotto Frequent Pairs</h1>
-      <p className="text-sm py-4 mt-1 text-gray-200">
-        Discover which Irish Lotto numbers are drawn together most often, for any number you choose, compared with chance. This analysis helps identify frequent pairs of main and bonus numbers, providing insights into potential patterns. While this information can be interesting for players, it&apos;s important to remember that each draw is random and past results do not influence future outcomes. Use this data to inform your number selection strategy, but always play responsibly.
-      </p>
+      <p className="text-sm py-4 mt-1 text-gray-200">{c.intro}</p>
       {/* <!-- AdId001_lottoresults --> */}
       <AdBanner adSlot="6414138135" adFormat="auto" dataFullWidthResponsive={ true} />
       <Suspense fallback={<ChartSkeleton />}>
         <Partners lottoCatId={1} rulesetIds={["lotto-45-a", "lotto-45-b"]} title="Frequent partners (6/45 rules)" />
       </Suspense>
-      {/* <!-- AdId001_lottoresults --> */}
-      <AdBanner adSlot="6414138135" adFormat="auto" dataFullWidthResponsive={ true} />
+      <h2 className="font-bold text-white">How this is calculated</h2> 
+          {c.how.map(t => <p className="text-sm py-4 mt-1 text-gray-200" key={t}>{t}</p>)}
+      <h2 className="font-bold text-white">How to read it</h2>      
+          {c.read.map(t => <p className="text-sm py-4 mt-1 text-gray-200" key={t}>{t}</p>)}
+      
     </>
   );
 }

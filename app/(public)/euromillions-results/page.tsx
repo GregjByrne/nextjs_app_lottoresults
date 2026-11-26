@@ -8,6 +8,7 @@ import AdBanner from "@/components/public/googlead/fixedAd";
 import EuroMillionsBanner from "@/components/public/banners/euroMillions";
 import { pageMetadata } from '@/lib/seo';
 import LatestNews from "@/components/public/news/latestNews";
+import EuroMillionsDescription from "@/components/public/descriptions/euroMillionsDescription";
 
 
 // 3. Dynamic SEO Metadata Generator - descriptions to about 155 characters.
@@ -33,9 +34,10 @@ export default function EuroMillions() {
             <RaffleCard catid={4} />
           </Suspense>
         </section>
+        <LatestNews game="euromillions" heading="Latest EuroMillions news" /> 
         {/* <!-- AdId001_lottoresults --> */}
         <AdBanner adSlot="6414138135" adFormat="auto" dataFullWidthResponsive={ true} />
-        <LatestNews game="euromillions" heading="Latest EuroMillions news" />     
+         <EuroMillionsDescription />   
       </div>
   );
 }

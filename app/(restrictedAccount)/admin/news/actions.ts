@@ -19,7 +19,13 @@ export async function saveArticle(_prev: FormState, fd: FormData): Promise<FormS
   if (!userId) return { error: "Not signed in" };
 
   const id = Number(fd.get("id")) || null;
-  const publish = fd.get("intent") === "publish";
+  // const publish = fd.get("intent") === "publish";
+
+  const intent = String(fd.get("intent") ?? "draft");
+  const publish = intent === "publish";
+  const keepStatus = intent === "save"; // edit text only, leave status and publishedAt alone
+
+
   const title = String(fd.get("title") ?? "").trim();
   const excerpt = String(fd.get("excerpt") ?? "").trim();
   const content = String(fd.get("content") ?? "").trim();
@@ -33,21 +39,21 @@ export async function saveArticle(_prev: FormState, fd: FormData): Promise<FormS
 
   const data = { title, excerpt, content, coverImage, coverAlt, game };
 
-//   if (id) {
-//     const existing = await prisma.lottorecords.count({ where: { id: -1 } }).then(() => null); // placeholder removed below
-//     void existing;
-//   }
+
+  if (keepStatus && !id) return { error: "Nothing to save yet. Use Save draft or Publish." };
 
   if (id) {
     const current = await prisma.newsarticles.findUnique({ where: { id }, select: { publishedAt: true } });
     if (!current) return { error: "Article not found" };
     await prisma.newsarticles.update({
       where: { id },
-      data: {
-        ...data,
-        status: publish ? "published" : "draft",
-        publishedAt: publish ? (current.publishedAt ?? new Date()) : current.publishedAt,
-      },
+      data: keepStatus
+        ? data
+        : {
+            ...data,
+            status: publish ? "published" : "draft",
+            publishedAt: publish ? (current.publishedAt ?? new Date()) : current.publishedAt,
+          },
     });
   } else {
     // slug is created once from the title and never changes; add a number if it is taken

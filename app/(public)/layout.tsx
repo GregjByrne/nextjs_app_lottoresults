@@ -1,4 +1,4 @@
-import AdsInjectioin from "@/components/public/googlead/adsInjection";
+import AdsInjection from "@/components/public/googlead/adsInjection";
 import MainHeader from "@/components/public/header/mainHeader";
 import MainFooter from "@/components/public/header/mainFooter";
 import { Suspense } from "react";
@@ -35,7 +35,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
 
   return (
     <main className="bg-linear-to-r from-gray-800 via-blue-700 to-gray-900">
-      <AdsInjectioin pId={process.env.NEXT_PUBLIC_ADSENSE_PUB_ID || ""} />
+      <AdsInjection pId={process.env.NEXT_PUBLIC_ADSENSE_PUB_ID || ""} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

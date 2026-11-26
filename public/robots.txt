@@ -2,7 +2,8 @@
 User-agent: *
 Disallow: /admin/
 Disallow: /private/
+Disallow: /api/
 Allow: /
 
 # Group 2: Specify the location of your XML sitemap
-sitemap: "https://irish-lotto-results.ie/sitemap.xml"
+Sitemap: https://irish-lotto-results.ie/sitemap.xml

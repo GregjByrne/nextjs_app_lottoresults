@@ -3,10 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export default function PreviousNav({ items }: { items: { href: string; label: string }[] }) {
+export default function PreviousNav({
+    items,
+    label = "Previous results by game",
+  }: {
+    items: { href: string; label: string }[];
+    label?: string;
+  }) {
   const pathname = usePathname().replace(/\/$/, "") || "/";
   return (
-    <nav aria-label="Previous results by game" className="my-2">
+    <nav aria-label={label} className="my-2">
       <ul className="flex flex-wrap gap-1 sm:gap-2">
         {items.map((i) => {
           const active = pathname === i.href;

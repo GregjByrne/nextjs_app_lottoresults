@@ -1,20 +1,17 @@
-import Script from 'next/script';
-
 type AdsInjectionProps = {
   pId: string;
 };
 
-const AdsInjectioin = ({ pId }: AdsInjectionProps) => {
+const AdsInjection = ({ pId }: AdsInjectionProps) => {
+  if (!pId) return null;
 
-    return (
-       <Script
-            async 
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${pId}`}
-            crossOrigin="anonymous"
-            strategy="afterInteractive"
-       />
-    );
+  return (
+    <script
+      async
+      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${pId}`}
+      crossOrigin="anonymous"
+    />
+  );
+};
 
-}
-
-export default AdsInjectioin;
+export default AdsInjection;
