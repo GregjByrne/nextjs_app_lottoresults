@@ -15,7 +15,17 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/privacy-policy.html", destination: "/privacy-policy", permanent: true }];
   },
-  
+
+  async headers() {
+    return [
+      {
+        // /previous-results, /previous-results/euromillions, /previous-results/daily-million
+        source: "/previous-results/:path*",
+        has: [{ type: "query", key: "page", value: "([2-9]|[1-9][0-9]+)" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

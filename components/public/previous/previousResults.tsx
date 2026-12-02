@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import { PREVIOUS_GAMES, type GameKey } from "@/constants/previousResults";
 import { getPreviousResults, type DrawRow } from "@/lib/results/previousResults";
 
@@ -55,7 +55,7 @@ const fmt = (iso: string) =>
     weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
   });
 
-async function Results({ game, searchParams }: { game: GameKey; searchParams: Promise<{ page?: string }> }) {
+async function Results({ game, searchParams, ad }: { game: GameKey; searchParams: Promise<{ page?: string }>; ad: ReactNode }) {
   const g = PREVIOUS_GAMES[game];
   const { page: p } = await searchParams;
   const page = Math.max(1, parseInt(p ?? "1", 10) || 1);
@@ -73,45 +73,48 @@ async function Results({ game, searchParams }: { game: GameKey; searchParams: Pr
 
   return (
     <>
-      <ul className="space-y-3">
-        {rows.map((r) => (
-          <li key={r.date} className="rounded-lg bg-white py-4 px-1 sm:py-4 sm:px-4 shadow-sm">
-            <span className="font-serif text-gray-500">
-              <time dateTime={r.date}>{fmt(r.date)}</time>
-            </span>
-            <div className="divide-y divide-gray-100">
-              {r.draws.map((d) => <DrawLine key={d.label} d={d} />)}
-            </div>
-          </li>
-        ))}
-      </ul>
+    {page === 1 && ad}
+      <div className="w-full rounded-lg bg-gray-900/50 p-1 sm:p-6 lg:p-6 pb-4">
+        <ul className="space-y-3">
+          {rows.map((r) => (
+            <li key={r.date} className="rounded-lg bg-white py-4 px-1 sm:py-4 sm:px-4 shadow-sm">
+              <span className="font-serif text-gray-500">
+                <time dateTime={r.date}>{fmt(r.date)}</time>
+              </span>
+              <div className="divide-y divide-gray-100">
+                {r.draws.map((d) => <DrawLine key={d.label} d={d} />)}
+              </div>
+            </li>
+          ))}
+        </ul>
 
-      <nav aria-label="Pagination" className="mt-6 flex items-center justify-between text-sm">
-        {page < totalPages ? (
-          <Link href={pageHref(page + 1)} className="rounded-full bg-white px-2 sm:px-4 py-1 sm:py-2 text-gray-900 hover:bg-indigo-50">
-            ← Older results
-          </Link>
-        ) : <span />}
-        
-        {page > 1 ? (
-          <Link href={pageHref(page - 1)} className="rounded-full bg-white px-2 sm:px-4 py-1 sm:py-2 text-gray-900 hover:bg-indigo-50">
-            Newer results →
-          </Link>
-        ) : <span />}
-      </nav>
-      <div className="flex justify-center h-4 w-full mt-2">
-        <span className="text-gray-200">Page {page} of {totalPages}</span>
+        <nav aria-label="Pagination" className="mt-6 flex items-center justify-between text-sm">
+          {page < totalPages ? (
+            <Link href={pageHref(page + 1)} className="rounded-full bg-white px-2 sm:px-4 py-1 sm:py-2 text-gray-900 hover:bg-indigo-50">
+              ← Older results
+            </Link>
+          ) : <span />}
+          
+          {page > 1 ? (
+            <Link href={pageHref(page - 1)} className="rounded-full bg-white px-2 sm:px-4 py-1 sm:py-2 text-gray-900 hover:bg-indigo-50">
+              Newer results →
+            </Link>
+          ) : <span />}
+        </nav>
+        <div className="flex justify-center h-4 w-full mt-2">
+          <span className="text-gray-200">Page {page} of {totalPages}</span>
+        </div>
       </div>
     </>
   );
 }
 
-export default function PreviousResults({ game, searchParams }: { game: GameKey; searchParams: Promise<{ page?: string }> }) {
+export default function PreviousResults({ game, searchParams, ad }: { game: GameKey; searchParams: Promise<{ page?: string }>; ad: ReactNode }) {
   return (
-    <div className="w-full rounded-lg bg-gray-900/50 p-1 sm:p-6 lg:p-6 pb-4">
+    <div className="w-full rounded-lgp-1 sm:p-6 lg:p-6 pb-4">
       <h2 className="flex justify-center flex-col gap-1 mb-4 text-xl font-bold text-white"><span>{PREVIOUS_GAMES[game].name}:</span> <span>Previous Results</span></h2>
       <Suspense fallback={<div className="h-96 animate-pulse rounded-lg bg-white/20" />}>
-        <Results game={game} searchParams={searchParams} />
+        <Results game={game} searchParams={searchParams} ad={ad} />
       </Suspense>
     </div>
   );

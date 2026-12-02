@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 export default function Page({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   return(
     <>
-      <div className="py-4 mt-1 space-y-3 text-sm text-gray-200">
+      <div className="py-4 mt-1 space-y-3 text-sm text-gray-200 border-b border-gray-300/10">
         <p>
           Every Irish Lotto draw we hold on record, newest first, going back to 2006. Each result shows the six main
           numbers and the bonus number, and you can switch between the main Lotto draw, Lotto Plus 1 and Lotto Plus 2.
@@ -25,9 +25,11 @@ export default function Page({ searchParams }: { searchParams: Promise<{ page?: 
           or test your own numbers across every draw with <Link href="/check-my-numbers" className="underline">Check my numbers</Link>.
         </p>
       </div>
-      {/* <!-- AdId001_lottoresults --> */}
-      <AdBanner adSlot="6414138135" adFormat="auto" dataFullWidthResponsive={ true} />
-      <PreviousResults game="lotto" searchParams={searchParams} />
+      <PreviousResults 
+        game="lotto" 
+        searchParams={searchParams}
+        ad={<AdBanner adSlot="6414138135" adFormat="auto" dataFullWidthResponsive={ true} />}
+      />
     </>
   );
 }

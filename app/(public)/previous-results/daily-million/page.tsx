@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 export default function Page({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   return (
     <>
-    <div className="py-4 mt-1 space-y-3 text-sm text-gray-200">
+    <div className="py-4 mt-1 space-y-3 text-sm text-gray-200 border-b border-gray-300/10">
         <p>
           Every Daily Million draw we hold on record, newest first, going back to 2012 for the 9pm draw, and 2016 for the 2pm draw. Daily Million is drawn twice a day,
           at 2pm and 9pm, each with its own Plus draw, and you can switch between them. Every result shows the six main
@@ -24,9 +24,10 @@ export default function Page({ searchParams }: { searchParams: Promise<{ page?: 
           or test your own numbers across every draw with <Link href="/check-my-numbers/daily-million" className="underline">Check my numbers</Link>.
         </p>
       </div>
-      {/* <!-- AdId001_lottoresults --> */}
-      <AdBanner adSlot="6414138135" adFormat="auto" dataFullWidthResponsive={ true} />
-      <PreviousResults game="dailymillion" searchParams={searchParams} />
+      <PreviousResults 
+        game="dailymillion" 
+        searchParams={searchParams} 
+        ad={<AdBanner adSlot="6414138135" adFormat="auto" dataFullWidthResponsive={ true} />} />
     </>
   );
 }
